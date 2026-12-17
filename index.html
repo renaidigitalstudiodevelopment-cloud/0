@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1629">
 <meta name="description" content="Digital Payment Personal Account">
 <link rel="manifest" href="./manifest.json">
@@ -56,12 +56,13 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .in{color:var(--green)}.out{color:var(--red)}
 .panel p{font-size:12px;line-height:1.7;color:var(--muted);margin-top:8px}
 label{display:block;font-size:12px;color:var(--muted);margin-top:16px}
-input{width:100%;padding:14px;margin-top:8px;background:var(--bg);border:1px solid var(--border);border-radius:11px;color:var(--text);font-size:14px}
+input,select{width:100%;padding:14px;margin-top:8px;background:var(--bg);border:1px solid var(--border);border-radius:11px;color:var(--text);font-size:14px}
+select{appearance:auto}
 .primary,.secondary{width:100%;padding:14px;border-radius:11px;margin-top:13px;font-weight:bold}
 .primary{background:var(--blue);border:0;color:white}
 .secondary{background:var(--card2);border:1px solid var(--border);color:var(--text)}
 .profile{display:flex;align-items:center;gap:13px}
-.profile-photo{width:65px;height:65px;border-radius:50%;background:var(--card2);display:grid;place-items:center;overflow:hidden;font-size:25px;flex-shrink:0}
+.profile-photo{width:65px;height:65px;border-radius:50%;background:var(--card2);display:grid;place-items:center;overflow:hidden;font-size:25px;flex-shrink:0;position:relative;cursor:pointer;border:2px solid var(--blue)}\n.profile-photo:focus-visible{outline:2px solid var(--blue);outline-offset:3px}\n.profile-hint{font-size:10px;color:var(--muted);margin-top:5px}
 .profile-name{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .item{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--border);font-size:13px}
 .item:last-child{border:0}
@@ -76,8 +77,68 @@ input{width:100%;padding:14px;margin-top:8px;background:var(--bg);border:1px sol
 .modal-box h3{margin-bottom:15px}
 .install-wrap{margin-top:12px}
 .install-help{font-size:11px;color:var(--muted);line-height:1.6;margin-top:9px}
+.subheading{font-size:13px;margin:4px 0 12px}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.metric{background:var(--card2);border-radius:13px;padding:13px}
+.metric small{display:block;color:var(--muted);font-size:10px}
+.metric strong{display:block;margin-top:8px;font-size:14px}
+.row-actions{display:flex;gap:8px;align-items:center}
+.small-btn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:9px;padding:9px 11px;font-size:11px}
+.account-value{font-size:12px;letter-spacing:.5px}
+.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;background:var(--blue);border-radius:99px}
+.setting-link{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);font-size:13px}
+.setting-link:last-child{border:0}
+.muted-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:9px}
+.badge-soft{font-size:10px;background:var(--card2);color:var(--muted);padding:5px 8px;border-radius:99px}
+#detailAccount{letter-spacing:1px}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* Readable sizing in both browser and installed standalone mode. */
+html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:16px;line-height:1.5;touch-action:pan-x pan-y}
+.brand h2{font-size:17px}.brand small{font-size:12px}
+.balance-label{font-size:14px}.card-bottom{font-size:12px}
+.stat small,.action span,.transaction small,.nav button,.notice,.muted-note,.metric small,.badge-soft{font-size:12px}
+.stat h3{font-size:18px}.heading{font-size:19px}.action span{font-size:12px}
+.transaction h4{font-size:14px}.amount{font-size:14px}
+.panel p{font-size:14px}.panel h3{font-size:17px}
+label{font-size:14px}.profile-name{font-size:14px}.item,.setting-link{font-size:14px}
+.metric strong{font-size:16px}.subheading{font-size:15px}.small-btn{font-size:13px}
+.install-help{font-size:13px}
+.monthly-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:190px;margin-top:18px}
+.month-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.month-bars{height:145px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;border-bottom:1px solid var(--border);padding:0 2px}
+.month-bar{width:42%;min-height:2px;border-radius:6px 6px 0 0}
+.month-label{font-size:11px;color:var(--muted);white-space:nowrap}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.report-only{display:none}
+@media(max-width:360px){.app{padding-left:13px;padding-right:13px}.monthly-chart{gap:4px}.month-label{font-size:10px}}
+@media print{
+ body{background:#fff!important;color:#17243a!important;font-size:12pt!important}
+ body *{visibility:hidden!important}
+ #financialReport,#financialReport *{visibility:visible!important}
+ #financialReport{display:block!important;position:absolute;left:0;top:0;width:100%;padding:0!important;background:#fff!important;color:#17243a!important;border:0!important}
+ #financialReport .item{border-color:#ddd!important}
+ #financialReport .muted-note{color:#526174!important}
+ .no-print{display:none!important}
+}
+
+
+/* Alur transaksi bertahap */
+.step-meta{margin-top:20px;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--blue)}
+.step-track{height:6px;background:var(--border);border-radius:99px;margin-top:9px;overflow:hidden}
+.step-track>div{height:100%;width:25%;background:var(--blue);border-radius:99px;transition:width .2s}
+.step-heading{font-size:20px;line-height:1.35;margin-top:22px}
+.step-hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:7px;min-height:20px}
+.step-field{margin-top:18px}
+.step-field label{margin-top:0}
+.step-field input,.step-field select{margin-top:9px}
+.currency-input{display:flex;align-items:center;gap:10px;margin-top:9px;padding:0 14px;background:var(--bg);border:1px solid var(--border);border-radius:11px}
+.currency-input span{font-weight:700;color:var(--muted)}
+.currency-input input{border:0!important;background:transparent!important;padding:14px 0!important;margin:0!important;font-size:22px!important;font-weight:800;outline:none;min-width:0}
+.field-note{font-size:11px!important;color:var(--muted)!important;margin-top:8px!important}
 </style>
 </head>
 <body>
@@ -86,7 +147,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 <header>
  <div class="brand">
   <div class="logo">▣</div>
-  <div><h2>DIGITAL PAYMENT</h2><small>PERSONAL ACCOUNT</small></div>
+  <div><h2>DIGITAL PAYMENT</h2><small>PERSONAL ACCOUNT · V1.0.10</small></div>
  </div>
  <div class="avatar" id="headerAvatar">R</div>
 </header>
@@ -119,25 +180,49 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
  <h3 class="heading" id="formTitle">Transaksi</h3>
  <div class="panel">
   <p id="formDescription"></p>
-  <div id="accountFields">
-   <label id="accountLabel">Nomor rekening</label>
-   <input id="accountNumber" inputmode="numeric" placeholder="Masukkan nomor rekening">
+  <div class="step-meta"><span id="stepCounter">LANGKAH 1 DARI 4</span><div class="step-track"><div id="stepProgress"></div></div></div>
+  <h2 id="stepHeading" class="step-heading">Masukkan informasi transaksi</h2>
+  <p id="stepHint" class="step-hint"></p>
+  <div id="paymentCategoryField" class="step-field" style="display:none">
+   <label for="paymentCategory">Kategori pembayaran</label>
+   <select id="paymentCategory">
+    <option value="Server & Hosting">Server &amp; Hosting</option>
+    <option value="Cloud Storage / Computing">Cloud Storage / Computing</option>
+    <option value="Domain & Website">Domain &amp; Website</option>
+    <option value="Internet & Wi-Fi">Internet &amp; Wi-Fi</option>
+    <option value="Listrik & Air">Listrik &amp; Air</option>
+    <option value="Pulsa & Paket Data">Pulsa &amp; Paket Data</option>
+    <option value="Langganan Aplikasi">Langganan Aplikasi</option>
+    <option value="Layanan Digital">Layanan Digital</option>
+    <option value="Pembayaran Lainnya">Pembayaran Lainnya</option>
+   </select>
   </div>
-  <label id="nameLabel">Nama / Keterangan</label>
-  <input id="recipient" placeholder="Masukkan keterangan">
-  <label>Nominal (Rp)</label>
-  <input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0">
-  <div id="passwordField">
-   <label>Kata sandi transaksi</label>
-   <input id="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan kata sandi">
+  <div id="accountFields" class="step-field">
+   <label id="accountLabel" for="accountNumber">Nomor rekening</label>
+   <input id="accountNumber" inputmode="numeric" autocomplete="off" placeholder="Masukkan nomor rekening">
   </div>
-  <button class="primary" onclick="confirmTransaction()">Lanjutkan</button>
-  <button class="secondary" onclick="navigate('home')">Kembali</button>
+  <div id="nameFields" class="step-field" style="display:none">
+   <label id="nameLabel" for="recipient">Nama / Keterangan</label>
+   <input id="recipient" autocomplete="name" placeholder="Masukkan nama">
+  </div>
+  <div id="amountFields" class="step-field" style="display:none">
+   <label for="amount">Nominal (Rp)</label>
+   <div class="currency-input"><span>Rp</span><input id="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+   <p class="field-note">Pemisah ribuan akan ditambahkan otomatis.</p>
+  </div>
+  <div id="passwordField" class="step-field" style="display:none">
+   <label for="password">Kata sandi transaksi</label>
+   <input id="password" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Masukkan kata sandi">
+   <p class="field-note">Gunakan keyboard lengkap untuk memasukkan huruf, angka, dan simbol.</p>
+  </div>
+  <button class="primary" id="stepNext" onclick="nextTransactionStep()">Lanjutkan</button>
+  <button class="secondary" id="stepBack" onclick="previousTransactionStep()">Kembali</button>
+  <button class="secondary" onclick="navigate('home')">Batalkan transaksi</button>
  </div>
 </section>
 
 <section class="page" id="history">
- <h3 class="heading">Riwayat Aktivitas</h3>
+ <h3 class="heading">Riwayat Aktivitas</h3><p class="muted-note" style="margin-bottom:12px">Nomor rekening pada bukti transaksi otomatis disamarkan untuk menjaga privasi.</p>
  <div id="allTransactions"></div>
 </section>
 
@@ -146,12 +231,70 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
  <div class="panel">
   <h3 id="detailTitle">Dana Masuk</h3>
   <h2 id="detailAmount" class="green" style="margin:20px 0"></h2>
-  <div class="item"><span>Pengirim / Tujuan</span><b id="detailSender"></b></div>
-  <div class="item"><span>Nomor rekening</span><b id="detailAccount"></b></div>
+  <div class="item" id="detailPartyRow"><span id="detailPartyLabel">Tujuan</span><b id="detailSender"></b></div>
+  <div class="item"><span>Nomor rekening</span><b id="detailAccount" class="account-value"></b></div>
+  <p class="muted-note">Nomor rekening disamarkan otomatis untuk menjaga privasi.</p>
   <div class="item"><span>Tanggal</span><b id="detailDate"></b></div>
   <div class="item"><span>Waktu</span><b id="detailTime"></b></div>
   <div class="item"><span>Status</span><b id="detailStatus"></b></div>
   <button class="secondary" onclick="navigate('history')">Kembali</button>
+ </div>
+</section>
+
+
+<section class="page" id="analysis">
+ <h3 class="heading">Analisis Keuangan</h3>
+ <p class="muted-note" style="margin-bottom:12px">Ringkasan berdasarkan seluruh aktivitas yang tercatat pada akun.</p>
+ <div class="panel">
+  <h3>Arus Dana</h3>
+  <div class="metric-grid">
+   <div class="metric"><small>TOTAL PEMASUKAN</small><strong class="green" id="analysisIncome">Rp0</strong></div>
+   <div class="metric"><small>TOTAL PENGELUARAN</small><strong id="analysisExpense">Rp0</strong></div>
+   <div class="metric"><small>SELISIH ARUS DANA</small><strong id="analysisNet">Rp0</strong></div>
+   <div class="metric"><small>JUMLAH AKTIVITAS</small><strong id="analysisCount">0 aktivitas</strong></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>Perbandingan Pemasukan & Pengeluaran</h3>
+  <div style="margin-top:18px">
+   <div class="row-actions" style="justify-content:space-between"><span class="muted-note">Pemasukan</span><b id="analysisIncomeLabel">Rp0</b></div>
+   <div class="progress"><span id="analysisIncomeBar" style="width:0%;background:var(--green)"></span></div>
+  </div>
+  <div style="margin-top:18px">
+   <div class="row-actions" style="justify-content:space-between"><span class="muted-note">Pengeluaran</span><b id="analysisExpenseLabel">Rp0</b></div>
+   <div class="progress"><span id="analysisExpenseBar" style="width:0%;background:var(--red)"></span></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>Rincian Aktivitas</h3>
+  <div class="item"><span>Transaksi dana masuk</span><b id="analysisInCount">0</b></div>
+  <div class="item"><span>Transaksi dana keluar</span><b id="analysisOutCount">0</b></div>
+  <div class="item"><span>Rata-rata dana masuk</span><b id="analysisAverageIn">Rp0</b></div>
+  <div class="item"><span>Rata-rata dana keluar</span><b id="analysisAverageOut">Rp0</b></div>
+ </div>
+ <div class="panel">
+  <h3>Perubahan Bulanan</h3>
+  <p class="muted-note">Perbandingan pemasukan dan pengeluaran selama enam bulan terakhir.</p>
+  <div id="monthlyChart" class="monthly-chart" aria-label="Grafik pemasukan dan pengeluaran bulanan"></div>
+  <div class="chart-legend"><span><i class="legend-dot" style="background:var(--green)"></i>Pemasukan</span><span><i class="legend-dot" style="background:var(--red)"></i>Pengeluaran</span></div>
+ </div>
+ <button class="primary no-print" onclick="prepareReport();navigate('report')">Lihat Ringkasan & Ekspor PDF</button>
+ <button class="secondary no-print" onclick="navigate('history')">Lihat Riwayat Aktivitas</button>
+</section>
+
+<section class="page" id="report">
+ <div class="row-actions no-print" style="justify-content:space-between;margin:20px 0"><button class="secondary" style="width:auto;margin:0" onclick="navigate('analysis')">‹ Kembali</button><button class="primary" style="width:auto;margin:0" onclick="window.print()">Ekspor PDF</button></div>
+ <div class="panel" id="financialReport">
+  <h2 style="font-size:22px;margin-bottom:5px">DIGITAL PAYMENT</h2>
+  <p class="muted-note">RINGKASAN LAPORAN KEUANGAN</p>
+  <p id="reportPeriod" class="muted-note" style="margin:14px 0 20px"></p>
+  <div class="item"><span>Total pemasukan</span><b id="reportIncome">Rp0</b></div>
+  <div class="item"><span>Total pengeluaran</span><b id="reportExpense">Rp0</b></div>
+  <div class="item"><span>Selisih arus dana</span><b id="reportNet">Rp0</b></div>
+  <div class="item"><span>Jumlah aktivitas</span><b id="reportCount">0</b></div>
+  <h3 style="margin:24px 0 10px">Rincian per Bulan</h3>
+  <div id="reportMonthly"></div>
+  <p class="muted-note" style="margin-top:22px">Laporan ini disusun dari catatan aktivitas yang tersimpan pada perangkat.</p>
  </div>
 </section>
 
@@ -168,37 +311,104 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
  <h3 class="heading">Pengaturan Akun</h3>
  <div class="panel">
   <div class="profile">
-   <div class="profile-photo" id="profilePhoto">R</div>
+   <div class="profile-photo" id="profilePhoto" role="button" tabindex="0"
+        aria-label="Ganti avatar" title="Ketuk untuk mengganti avatar"
+        onclick="document.getElementById('photoInput').click()"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('photoInput').click();}">R</div>
    <div class="profile-name">
     <b id="profileName">Reno Aurora Redian Narendra Wijaya Putra Karina Cendana Sean</b>
     <p>Personal Account</p>
    </div>
   </div>
  </div>
+ <input type="file" id="photoInput" accept="image/*" hidden>
  <div class="panel">
-  <label>Foto profil</label>
-  <input type="file" id="photoInput" accept="image/*">
-  <p>Nama pemilik akun bersifat tetap dan tidak dapat diubah.</p>
+  <h3>Ringkasan Keuangan</h3>
+  <p>Pantau arus uang dan kebiasaan finansial dari satu tempat.</p>
+  <div class="metric-grid">
+   <div class="metric"><small>PEMASUKAN TERCATAT</small><strong class="green" id="settingIncome">Rp32.000.000</strong></div>
+   <div class="metric"><small>PENGELUARAN TERCATAT</small><strong id="settingExpense">Rp0</strong></div>
+   <div class="metric"><small>SALDO TERSEDIA</small><strong id="settingBalance">Rp35.000.000</strong></div>
+   <div class="metric"><small>JUMLAH AKTIVITAS</small><strong id="settingCount">1 transaksi</strong></div>
+  </div>
  </div>
  <div class="panel">
-  <div class="item" onclick="toggleTheme()"><span>🌙 Tema aplikasi</span><b>Ubah ›</b></div>
-  <div class="item" onclick="toggleBalance()"><span>◉ Privasi saldo</span><b>Ubah ›</b></div>
+  <h3>Fitur Keuangan</h3>
+  <div class="setting-link" onclick="navigate('home')"><span>📊 Dashboard keuangan</span><b>›</b></div>
+  <div class="setting-link" onclick="navigate('analysis')"><span>📉 Analisis pengeluaran</span><b>›</b></div>
+  <div class="setting-link" onclick="navigate('analysis')"><span>📈 Analisis pemasukan</span><b>›</b></div>
+  <div class="setting-link" onclick="navigate('bills')"><span>🧾 Tagihan & pengingat</span><b>›</b></div>
+  <div class="setting-link" onclick="navigate('emergency')"><span>🛟 Dana darurat</span><b>›</b></div>
  </div>
- <div class="panel">
+ <div class="panel" id="installPanel" style="display:none">
   <h3>Instal Aplikasi</h3>
-  <p>Pasang DIGITAL PAYMENT ke layar utama perangkat.</p>
+  <p>Akses DIGITAL PAYMENT langsung dari layar utama perangkat.</p>
   <div class="install-wrap">
-   <button class="primary" id="installButton" style="display:none" onclick="installApp()">Instal aplikasi</button>
-   <p class="install-help" id="installHelp">Jika tombol instal belum tersedia, buka menu Chrome ⋮ lalu pilih “Instal aplikasi” atau “Tambahkan ke layar utama”.</p>
+   <button class="primary" id="installButton" onclick="installApp()">Instal aplikasi</button>
   </div>
  </div>
  <div class="panel">
   <h3>Informasi Akun</h3>
   <p id="accountInfo"></p>
  </div>
+ <div class="panel">
+  <p>Personal Account</p>
+ </div>
+ <div class="panel">
+  <div class="item" onclick="toggleTheme()"><span>🌙 Tema aplikasi</span><b>Ubah ›</b></div>
+  <div class="item" onclick="toggleBalance()"><span>◉ Privasi saldo</span><b>Ubah ›</b></div>
+ </div>
 </section>
 
-<div class="notice">DIGITAL PAYMENT · PERSONAL ACCOUNT</div>
+
+<section class="page" id="bills">
+ <h3 class="heading">Tagihan &amp; Pengingat</h3>
+ <button class="secondary page-back" onclick="navigate('settings')">← Kembali ke Pengaturan</button>
+ <div class="panel" id="billsSection">
+  <div class="row-actions" style="justify-content:space-between;align-items:center">
+   <h3>Tagihan & Pengingat</h3><span class="badge-soft" id="billCount">0 tagihan</span>
+  </div>
+  <p>Kelola jadwal pembayaran rutin dalam satu tempat.</p>
+  <div class="metric-grid">
+   <div class="metric"><small>TOTAL TAGIHAN</small><strong id="billTotal">Rp0</strong></div>
+   <div class="metric"><small>JATUH TEMPO TERDEKAT</small><strong id="billNext">Belum ada</strong></div>
+  </div>
+  <label>Nama tagihan</label>
+  <input id="billName" placeholder="Contoh: Internet rumah">
+  <div class="metric-grid">
+   <div><label>Nominal (Rp)</label><input id="billAmount" type="number" min="1" inputmode="numeric" placeholder="0"></div>
+   <div><label>Jatuh tempo</label><input id="billDate" type="date"></div>
+  </div>
+  <button class="primary" onclick="addBill()">Simpan tagihan</button>
+  <div id="billList" style="margin-top:12px"></div>
+ </div>
+</section>
+
+<section class="page" id="emergency">
+ <h3 class="heading">Dana Darurat</h3>
+ <button class="secondary page-back" onclick="navigate('settings')">← Kembali ke Pengaturan</button>
+ <div class="panel" id="emergencySection">
+  <div class="row-actions" style="justify-content:space-between;align-items:center">
+   <h3>Tabungan & Dana Darurat</h3><span class="badge-soft">Target tabungan</span>
+  </div>
+  <p>Atur target simpanan dan pantau perkembangan dana cadangan.</p>
+  <div class="metric-grid">
+   <div class="metric"><small>DANA TERKUMPUL</small><strong id="emergencySavedDisplay">Rp0</strong></div>
+   <div class="metric"><small>TARGET DANA</small><strong id="emergencyTargetDisplay">Rp0</strong></div>
+  </div>
+  <div class="row-actions" style="justify-content:space-between;margin-top:14px">
+   <span class="muted-note">Progres pencapaian</span><b id="emergencyPercent">0%</b>
+  </div>
+  <div class="progress"><span id="emergencyProgress" style="width:0%"></span></div>
+  <label>Target dana darurat (Rp)</label>
+  <input id="emergencyTarget" type="number" min="0" inputmode="numeric" placeholder="Contoh: 30000000">
+  <label>Jumlah dana terkumpul (Rp)</label>
+  <input id="emergencySaved" type="number" min="0" inputmode="numeric" placeholder="0">
+  <button class="secondary" onclick="saveEmergencyFund()">Perbarui tabungan</button>
+ </div>
+</section>
+
+<div class="notice">DIGITAL PAYMENT · PERSONAL ACCOUNT · V1.0.10</div>
 </div>
 
 <nav class="nav">
@@ -228,6 +438,7 @@ const initial={
  expense:0,
  name:DEFAULT_NAME,
  photo:'',
+ bills:[], emergencyTarget:30000000, emergencySaved:0,
  transactions:[{
   id:'opening-001',
   name:'Dana Masuk',
@@ -237,7 +448,7 @@ const initial={
   type:'in',
   date:'17 Desember 2026',
   time:'15.30 WIB',
-  status:'Catatan pribadi · Belum diverifikasi'
+  status:'Berhasil'
  }]
 };
 
@@ -249,10 +460,26 @@ try{
 
 /* Nama pemilik selalu dikunci ke identitas tetap. */
 data.name=DEFAULT_NAME;
-if(!Array.isArray(data.transactions)) data.transactions=initial.transactions.slice();
+if(!Array.isArray(data.transactions)) data.transactions=initial.transactions.slice(); data.transactions.forEach(t=>{t.status='Berhasil';});
+// Perbaiki status transaksi dana masuk awal yang sudah tersimpan di perangkat.
+data.transactions.forEach(t=>{
+ const dateText=String(t.date||'').toLowerCase().replace(/\\s+/g,' ').trim();
+ const timeText=String(t.time||'').replace(/\\s+/g,'').trim();
+ const isOpening=t.id==='opening-001';
+ const isRequestedEntry=/17 september 2026/.test(dateText) && /^15[.:]?30(?:wib)?$/i.test(timeText);
+ if(isOpening || isRequestedEntry){
+  t.date='17 September 2026';
+  t.time='15.30 WIB';
+  t.status='Sukses';
+ }
+});
+
 if(typeof data.balance!=='number') data.balance=initial.balance;
 if(typeof data.income!=='number') data.income=initial.income;
 if(typeof data.expense!=='number') data.expense=initial.expense;
+if(!Array.isArray(data.bills)) data.bills=[];
+if(typeof data.emergencyTarget!=='number') data.emergencyTarget=30000000;
+if(typeof data.emergencySaved!=='number') data.emergencySaved=0;
 
 let currentType='';
 let pendingTransaction=null;
@@ -276,11 +503,79 @@ function safe(s){
  })[c]);
 }
 
+function parseTransactionDate(value){
+ const raw=String(value||'').trim();
+ const iso=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+ if(iso)return new Date(Number(iso[1]),Number(iso[2])-1,Number(iso[3]));
+ const m=raw.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+ if(!m)return null;
+ const months={januari:0,februari:1,maret:2,april:3,mei:4,juni:5,juli:6,agustus:7,september:8,oktober:9,november:10,desember:11,jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,agu:7,ags:7,sep:8,okt:9,nov:10,des:11};
+ if(!(m[2] in months))return null;
+ return new Date(Number(m[3]),months[m[2]],Number(m[1]));
+}
+function getMonthlyTotals(){
+ const now=new Date();
+ const months=[];
+ for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({year:d.getFullYear(),month:d.getMonth(),label:d.toLocaleDateString('id-ID',{month:'short'}),income:0,expense:0});}
+ data.transactions.forEach(t=>{const d=parseTransactionDate(t.date);if(!d)return;const bucket=months.find(m=>m.year===d.getFullYear()&&m.month===d.getMonth());if(bucket){if(t.type==='in')bucket.income+=Number(t.amount||0);else bucket.expense+=Number(t.amount||0);}});
+ return months;
+}
+function renderMonthlyChart(){
+ const months=getMonthlyTotals();const max=Math.max(1,...months.flatMap(m=>[m.income,m.expense]));
+ document.getElementById('monthlyChart').innerHTML=months.map(m=>`<div class="month-col"><div class="month-bars"><div class="month-bar" title="Pemasukan ${money(m.income)}" style="height:${m.income/max*100}%;background:var(--green)"></div><div class="month-bar" title="Pengeluaran ${money(m.expense)}" style="height:${m.expense/max*100}%;background:var(--red)"></div></div><span class="month-label">${m.label}</span></div>`).join('');
+}
+function prepareReport(){
+ const ins=data.transactions.filter(t=>t.type==='in');const outs=data.transactions.filter(t=>t.type!=='in');
+ const totalIn=ins.reduce((a,t)=>a+Number(t.amount||0),0);const totalOut=outs.reduce((a,t)=>a+Number(t.amount||0),0);
+ document.getElementById('reportPeriod').textContent='Dibuat pada '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('reportIncome').textContent=money(totalIn);document.getElementById('reportExpense').textContent=money(totalOut);
+ document.getElementById('reportNet').textContent=(totalIn-totalOut<0?'−':'')+money(Math.abs(totalIn-totalOut));
+ document.getElementById('reportCount').textContent=data.transactions.length+' aktivitas';
+ document.getElementById('reportMonthly').innerHTML=getMonthlyTotals().map(m=>`<div class="item"><span>${m.label} ${m.year}</span><span style="text-align:right"><b class="green">+${money(m.income)}</b><br><b style="color:#d44">−${money(m.expense)}</b></span></div>`).join('');
+}
+
 function render(){
  document.getElementById('balance').textContent=
  hidden?'••••••••':money(data.balance);
  document.getElementById('income').textContent=money(data.income);
  document.getElementById('expense').textContent=money(data.expense);
+ document.getElementById('settingIncome').textContent=money(data.income);
+ document.getElementById('settingExpense').textContent=money(data.expense);
+ document.getElementById('settingBalance').textContent=hidden?'••••••••':money(data.balance);
+ document.getElementById('settingCount').textContent=data.transactions.length+' transaksi';
+ const incomingTransactions=data.transactions.filter(t=>t.type==='in');
+ const outgoingTransactions=data.transactions.filter(t=>t.type!=='in');
+ const totalIn=incomingTransactions.reduce((sum,t)=>sum+Number(t.amount||0),0);
+ const totalOut=outgoingTransactions.reduce((sum,t)=>sum+Number(t.amount||0),0);
+ const net=totalIn-totalOut;
+ const maxFlow=Math.max(totalIn,totalOut,1);
+ document.getElementById('analysisIncome').textContent=money(totalIn);
+ document.getElementById('analysisExpense').textContent=money(totalOut);
+ document.getElementById('analysisNet').textContent=(net<0?'−':'')+money(Math.abs(net));
+ document.getElementById('analysisCount').textContent=data.transactions.length+' aktivitas';
+ document.getElementById('analysisIncomeLabel').textContent=money(totalIn);
+ document.getElementById('analysisExpenseLabel').textContent=money(totalOut);
+ document.getElementById('analysisIncomeBar').style.width=(totalIn/maxFlow*100)+'%';
+ document.getElementById('analysisExpenseBar').style.width=(totalOut/maxFlow*100)+'%';
+ document.getElementById('analysisInCount').textContent=incomingTransactions.length;
+ document.getElementById('analysisOutCount').textContent=outgoingTransactions.length;
+ document.getElementById('analysisAverageIn').textContent=money(incomingTransactions.length?Math.round(totalIn/incomingTransactions.length):0);
+ document.getElementById('analysisAverageOut').textContent=money(outgoingTransactions.length?Math.round(totalOut/outgoingTransactions.length):0);
+ renderMonthlyChart();
+
+ document.getElementById('emergencyTarget').value=data.emergencyTarget||'';
+ document.getElementById('emergencySaved').value=data.emergencySaved||'';
+ document.getElementById('emergencyTargetDisplay').textContent=money(data.emergencyTarget||0);
+ document.getElementById('emergencySavedDisplay').textContent=money(data.emergencySaved||0);
+ const ep=data.emergencyTarget>0?Math.min(100,data.emergencySaved/data.emergencyTarget*100):0;
+ document.getElementById('emergencyPercent').textContent=Math.round(ep)+'%';
+ document.getElementById('emergencyProgress').style.width=ep+'%';
+ const billTotal=data.bills.reduce((sum,b)=>sum+Number(b.amount||0),0);
+ const upcoming=data.bills.filter(b=>b.date).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ document.getElementById('billCount').textContent=data.bills.length+' tagihan';
+ document.getElementById('billTotal').textContent=money(billTotal);
+ document.getElementById('billNext').textContent=upcoming?new Date(upcoming.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}):'Belum ada';
+ document.getElementById('billList').innerHTML=data.bills.length?data.bills.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((b,i)=>'<div class="setting-link"><span><b>'+safe(b.name)+'</b><small style="display:block;color:var(--muted);margin-top:4px">'+new Date(b.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</small></span><b>'+money(b.amount)+'</b></div>').join(''):'<p class="muted-note">Belum ada tagihan. Tambahkan tagihan rutin pertama.</p>';
 
  const make=t=>`
  <div class="transaction" onclick="showDetail('${safe(t.id)}')">
@@ -323,47 +618,136 @@ function navigate(page,button){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
  if(button)button.classList.add('active');
  else{
-  const i={home:0,history:1,cards:2,settings:3}[page];
+  const i={home:0,history:1,cards:2,settings:3,analysis:3,report:3,bills:3,emergency:3}[page];
   if(i!==undefined)document.querySelectorAll('.nav button')[i].classList.add('active');
  }
  window.scrollTo(0,0);
 }
 
+let transactionSteps=[];
+let transactionStepIndex=0;
+
 function openForm(type){
  currentType=type;
  const labels={
- topup:['Top Up','Masukkan identitas pengirim dan rekening asal dana.'],
- transfer:['Transfer','Masukkan nama penerima dan rekening tujuan.'],
- withdraw:['Tarik Tunai','Masukkan keterangan dan nomor rekening terkait.'],
- payment:['Pembayaran','Masukkan nama merchant atau tujuan pembayaran dan nomor rekening/ID.']
+  topup:['Top Up','Isi saldo dengan mengikuti setiap langkah.'],
+  transfer:['Transfer','Kirim dana dengan mengikuti setiap langkah.'],
+  withdraw:['Tarik Tunai','Ajukan penarikan dengan mengikuti setiap langkah.'],
+  payment:['Pembayaran','Pilih layanan dan isi detail pembayaran.']
  };
  const accountLabels={
- topup:'Nomor rekening pengirim',
- transfer:'Nomor rekening tujuan',
- withdraw:'Nomor rekening terkait',
- payment:'Nomor rekening / ID pembayaran'
+  topup:'Nomor rekening pengirim',
+  transfer:'Nomor rekening tujuan',
+  withdraw:'Nomor rekening terkait',
+  payment:'ID pelanggan / Nomor tagihan'
  };
  const nameLabels={
- topup:'Nama pengirim',
- transfer:'Nama penerima',
- withdraw:'Nama / Keterangan penarikan',
- payment:'Nama merchant / Tujuan pembayaran'
+  topup:'Nama pengirim',
+  transfer:'Nama penerima',
+  withdraw:'Nama / Keterangan penarikan',
+  payment:'Nama merchant / Tujuan pembayaran'
  };
  document.getElementById('formTitle').textContent=labels[type][0];
  document.getElementById('formDescription').textContent=labels[type][1];
  document.getElementById('accountLabel').textContent=accountLabels[type];
  document.getElementById('accountNumber').placeholder=accountLabels[type];
  document.getElementById('nameLabel').textContent=nameLabels[type];
- document.getElementById('passwordField').style.display='block';
+ document.getElementById('paymentCategory').selectedIndex=0;
  ['accountNumber','recipient','amount','password'].forEach(id=>{
   document.getElementById(id).value='';
  });
+ transactionSteps=[];
+ if(type==='payment') transactionSteps.push({
+  id:'paymentCategoryField',heading:'Pilih kategori pembayaran',
+  hint:'Pilih layanan yang ingin kamu bayar.'
+ });
+ transactionSteps.push(
+  {id:'accountFields',heading:accountLabels[type],hint:'Masukkan nomor atau ID tujuan dengan benar.'},
+  {id:'nameFields',heading:nameLabels[type],hint:'Masukkan nama sesuai data penerima atau tujuan.'},
+  {id:'amountFields',heading:'Masukkan nominal',hint:'Ketik nominal dalam Rupiah. Pemisah ribuan muncul otomatis.'},
+  {id:'passwordField',heading:'Masukkan kata sandi transaksi',hint:'Gunakan keyboard lengkap untuk memasukkan kata sandi.'}
+ );
+ transactionStepIndex=0;
+ renderTransactionStep();
  navigate('form');
+}
+
+function renderTransactionStep(){
+ transactionSteps.forEach((step,i)=>{
+  document.getElementById(step.id).style.display=i===transactionStepIndex?'block':'none';
+ });
+ const total=transactionSteps.length;
+ document.getElementById('stepCounter').textContent='LANGKAH '+(transactionStepIndex+1)+' DARI '+total;
+ document.getElementById('stepProgress').style.width=((transactionStepIndex+1)/total*100)+'%';
+ document.getElementById('stepHeading').textContent=transactionSteps[transactionStepIndex].heading;
+ document.getElementById('stepHint').textContent=transactionSteps[transactionStepIndex].hint;
+ document.getElementById('stepNext').textContent=transactionStepIndex===total-1?'Tinjau transaksi':'Lanjutkan';
+ document.getElementById('stepBack').style.display=transactionStepIndex===0?'none':'block';
+ const fieldId=transactionSteps[transactionStepIndex].id;
+ const input=document.querySelector('#'+fieldId+' input, #'+fieldId+' select');
+ if(input) setTimeout(()=>input.focus(),80);
+}
+
+function validateCurrentTransactionStep(){
+ const fieldId=transactionSteps[transactionStepIndex].id;
+ if(fieldId==='paymentCategoryField') return true;
+ if(fieldId==='accountFields'){
+  const value=document.getElementById('accountNumber').value.trim();
+  const valid=currentType==='payment'?/^[A-Za-z0-9._\/-]{3,40}$/.test(value):/^[0-9]{6,24}$/.test(value);
+  if(!valid){
+   alert(currentType==='payment'?'ID pelanggan/nomor tagihan harus 3–40 karakter.':'Nomor rekening harus terdiri dari 6 sampai 24 angka.');
+   return false;
+  }
+ }
+ if(fieldId==='nameFields'&&!document.getElementById('recipient').value.trim()){
+  alert('Masukkan nama atau keterangan terlebih dahulu.');
+  return false;
+ }
+ if(fieldId==='amountFields'){
+  const amount=Number(document.getElementById('amount').value.replace(/\D/g,''));
+  if(!Number.isSafeInteger(amount)||amount<=0){
+   alert('Masukkan nominal Rupiah yang valid.');
+   return false;
+  }
+  if(currentType!=='topup'&&amount>data.balance){
+   alert('Saldo tidak mencukupi.');
+   return false;
+  }
+ }
+ if(fieldId==='passwordField'&&!document.getElementById('password').value){
+  alert('Masukkan kata sandi transaksi terlebih dahulu.');
+  return false;
+ }
+ return true;
+}
+
+function nextTransactionStep(){
+ if(!validateCurrentTransactionStep())return;
+ if(transactionStepIndex<transactionSteps.length-1){
+  transactionStepIndex++;
+  renderTransactionStep();
+ }else{
+  confirmTransaction();
+ }
+}
+
+function previousTransactionStep(){
+ if(transactionStepIndex>0){
+  transactionStepIndex--;
+  renderTransactionStep();
+ }
+}
+
+function formatAmountInput(input){
+ const digits=input.value.replace(/\D/g,'');
+ if(!digits){input.value='';return;}
+ const amount=digits.replace(/^0+(?=\d)/,'');
+ input.value=amount.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 }
 
 function confirmTransaction(){
  const recipient=document.getElementById('recipient').value.trim();
- const amount=Number(document.getElementById('amount').value);
+ const amount=Number(document.getElementById('amount').value.replace(/\D/g,''));
  const account=document.getElementById('accountNumber').value.trim();
  const password=document.getElementById('password').value;
 
@@ -372,8 +756,9 @@ function confirmTransaction(){
   return;
  }
 
- if(!/^[0-9]{6,24}$/.test(account)){
-  alert('Nomor rekening/ID harus terdiri dari 6 sampai 24 angka.');
+ const validAccount=currentType==='payment'?/^[A-Za-z0-9._\/-]{3,40}$/.test(account):/^[0-9]{6,24}$/.test(account);
+ if(!validAccount){
+  alert(currentType==='payment'?'ID pelanggan/nomor tagihan harus terdiri dari 3 sampai 40 karakter (huruf atau angka).':'Nomor rekening harus terdiri dari 6 sampai 24 angka.');
   return;
  }
 
@@ -389,7 +774,8 @@ function confirmTransaction(){
   return;
  }
 
- pendingTransaction={recipient,amount,account,type:currentType};
+ const category=currentType==='payment'?document.getElementById('paymentCategory').value:'';
+ pendingTransaction={recipient,amount,account,type:currentType,category};
 
  const typeLabels={
   topup:'Dana masuk',
@@ -400,7 +786,7 @@ function confirmTransaction(){
  document.getElementById('confirmationText').textContent=
  'Jenis: '+typeLabels[currentType]+
  '\\nNama: '+recipient+
- '\\nNomor rekening / ID: '+account+
+ '\\nNomor rekening / ID: '+maskAccount(account)+
  '\\nNominal: '+money(amount)+
  '\\n\\nMasukkan kata sandi yang benar untuk mencatat transaksi.';
 
@@ -443,7 +829,7 @@ function finishTransaction(){
  topup:'Dana Masuk dari '+t.recipient,
  transfer:'Transfer ke '+t.recipient,
  withdraw:'Tarik Tunai · '+t.recipient,
- payment:'Pembayaran ke '+t.recipient
+ payment:'Pembayaran · '+(t.category?t.category+' · ':'')+t.recipient
  };
 
  data.transactions.unshift({
@@ -451,10 +837,11 @@ function finishTransaction(){
   name:labels[t.type],
   sender:t.recipient,
   account:t.account,
+  category:t.category||'',
   amount:t.amount,
   type:incoming?'in':'out',
   date,time,
-  status:'Tercatat'
+  status:'Berhasil'
  });
 
  save();
@@ -470,12 +857,40 @@ function showDetail(id){
  document.getElementById('detailTitle').textContent=t.name;
  document.getElementById('detailAmount').textContent=
  (t.type==='in'?'+':'−')+money(t.amount);
- document.getElementById('detailSender').textContent=t.sender;
- document.getElementById('detailAccount').textContent=t.account||'-';
+ const isIncoming=t.type==='in';
+ const partyRow=document.getElementById('detailPartyRow');
+ document.getElementById('detailPartyLabel').textContent=isIncoming?'':'Tujuan';
+ document.getElementById('detailSender').textContent=isIncoming?'':(t.sender||'-');
+ partyRow.style.display=isIncoming?'none':'flex';
+ document.getElementById('detailAccount').textContent=maskAccount(t.account)||'-';
  document.getElementById('detailDate').textContent=t.date;
  document.getElementById('detailTime').textContent=t.time;
- document.getElementById('detailStatus').textContent=t.status;
+ document.getElementById('detailStatus').textContent='Berhasil'+(t.category?' · '+t.category:'');
  navigate('detail');
+}
+
+function maskAccount(value){
+ const s=String(value||'');
+ if(s.length<=4)return s;
+ return '•••• •••• '+s.slice(-4);
+}
+function addBill(){
+ const name=document.getElementById('billName').value.trim();
+ const amount=Number(document.getElementById('billAmount').value);
+ const date=document.getElementById('billDate').value;
+ if(!name||!Number.isFinite(amount)||amount<=0||!date){alert('Lengkapi nama, nominal, dan tanggal tagihan.');return;}
+ data.bills.push({name,amount,date});save();
+ document.getElementById('billName').value='';
+ document.getElementById('billAmount').value='';
+ document.getElementById('billDate').value='';
+ alert('Tagihan berhasil dicatat.');
+}
+function saveEmergencyFund(){
+ const target=Number(document.getElementById('emergencyTarget').value);
+ const saved=Number(document.getElementById('emergencySaved').value);
+ if(!Number.isFinite(target)||target<0||!Number.isFinite(saved)||saved<0){alert('Masukkan nominal yang valid.');return;}
+ data.emergencyTarget=target;data.emergencySaved=saved;save();
+ alert('Target dana darurat berhasil disimpan.');
 }
 
 function changePhoto(event){
@@ -513,26 +928,22 @@ function toggleBalance(){
 window.addEventListener('beforeinstallprompt',event=>{
  event.preventDefault();
  deferredInstallPrompt=event;
- const button=document.getElementById('installButton');
- button.style.display='block';
- document.getElementById('installHelp').textContent=
- 'Tekan tombol di atas untuk memasang aplikasi.';
+ document.getElementById('installPanel').style.display='block';
+ document.getElementById('installButton').style.display='block';
 });
 
 async function installApp(){
  if(!deferredInstallPrompt){
-  alert('Buka menu Chrome ⋮ lalu pilih Instal aplikasi atau Tambahkan ke layar utama.');
   return;
  }
  deferredInstallPrompt.prompt();
  await deferredInstallPrompt.userChoice;
  deferredInstallPrompt=null;
- document.getElementById('installButton').style.display='none';
+ document.getElementById('installPanel').style.display='none';
 }
 
 window.addEventListener('appinstalled',()=>{
- document.getElementById('installButton').style.display='none';
- document.getElementById('installHelp').textContent='Aplikasi telah dipasang pada perangkat.';
+ document.getElementById('installPanel').style.display='none';
 });
 
 if('serviceWorker' in navigator){
@@ -547,8 +958,44 @@ if(localStorage.getItem('dp_theme')==='light'){
  document.body.classList.add('light');
 }
 
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.ready.then(reg=>{
+  reg.update().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{});});
+  reg.addEventListener('updatefound',()=>{
+   const worker=reg.installing;
+   if(worker)worker.addEventListener('statechange',()=>{
+    if(worker.state==='installed'&&navigator.serviceWorker.controller){
+     worker.postMessage('SKIP_WAITING');
+    }
+   });
+  });
+ });
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!window.__dpReloading){window.__dpReloading=true;window.location.reload();}
+ });
+}
 document.getElementById('photoInput').addEventListener('change',changePhoto);
+document.getElementById('amount').addEventListener('input',function(){formatAmountInput(this);});
 render();
+</script>
+
+<script>
+// Cegah zoom gestur dan double-tap agar pengalaman lebih menyerupai aplikasi.
+(function(){
+ let lastTouchEnd=0;
+ document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+ document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
+ document.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
+ document.addEventListener('touchend',e=>{
+  const now=Date.now();
+  if(now-lastTouchEnd<=300) e.preventDefault();
+  lastTouchEnd=now;
+ },{passive:false});
+ document.addEventListener('wheel',e=>{
+  if(e.ctrlKey) e.preventDefault();
+ },{passive:false});
+})();
 </script>
 </body>
 </html>
