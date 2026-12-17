@@ -1,0 +1,451 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080d18">
+<title>DIGITAL PAYMENT</title>
+
+<style>
+:root {
+  --bg:#080d18;
+  --surface:#111a2b;
+  --surface2:#172238;
+  --text:#f4f7ff;
+  --muted:#91a0b8;
+  --blue:#3478f6;
+  --cyan:#31d5ed;
+  --border:rgba(255,255,255,.08);
+  --green:#28d89a;
+  --red:#ff657b;
+}
+body.light {
+  --bg:#f2f5fa;
+  --surface:#ffffff;
+  --surface2:#edf2f9;
+  --text:#172238;
+  --muted:#718096;
+  --border:rgba(20,40,70,.1);
+}
+* {box-sizing:border-box}
+html,body {margin:0;min-height:100%;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+body {padding-bottom:90px;transition:.2s}
+button,input {font:inherit}
+button {cursor:pointer}
+.app {max-width:480px;margin:auto;min-height:100vh;padding:20px 17px}
+.header {display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.brand {font-size:19px;font-weight:800;letter-spacing:1px}
+.brand span {color:var(--cyan)}
+.header-right {display:flex;gap:10px}
+.icon-btn {width:42px;height:42px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font-size:18px}
+.profile {display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.avatar {width:57px;height:57px;border-radius:50%;background:var(--surface2);border:2px solid var(--cyan);object-fit:cover}
+.profile-name {font-size:14px;font-weight:700;line-height:1.4}
+.profile-label {font-size:11px;color:var(--muted);margin-top:3px}
+.card {background:linear-gradient(135deg,#173d83,#1266b5 65%,#13a5bd);border-radius:23px;padding:23px;color:white;position:relative;overflow:hidden;box-shadow:0 15px 35px #0065a52c}
+.card:after {content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff25;border-radius:50%;right:-65px;top:-85px}
+.card-label {font-size:12px;color:#d5eaff}
+.balance {font-size:30px;font-weight:800;margin:12px 0 19px;letter-spacing:.3px}
+.card-bottom {display:flex;justify-content:space-between;align-items:end}
+.card-number {font-size:11px;color:#d5eaff}
+.card-type {font-weight:800;letter-spacing:2px}
+.section-title {font-size:16px;font-weight:800;margin:26px 0 14px}
+.stats {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat {background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:16px}
+.stat-icon {font-size:19px;margin-bottom:12px}
+.stat-label {font-size:11px;color:var(--muted)}
+.stat-value {font-size:16px;font-weight:800;margin-top:7px}
+.green {color:var(--green)}
+.actions {display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.action {background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 4px;text-align:center;color:var(--text)}
+.action-icon {font-size:22px;margin-bottom:8px}
+.action-label {font-size:10px;color:var(--muted)}
+.panel {background:var(--surface);border:1px solid var(--border);border-radius:19px;padding:17px;margin-top:14px}
+.transaction {display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.transaction:last-child {border:0}
+.tx-icon {width:42px;height:42px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:18px}
+.tx-info {flex:1;min-width:0}
+.tx-title {font-size:13px;font-weight:700}
+.tx-sub {font-size:10px;color:var(--muted);margin-top:5px}
+.tx-amount {font-size:13px;font-weight:800;text-align:right}
+.tx-status {font-size:9px;color:var(--muted);margin-top:5px}
+.bottom-nav {position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:center;z-index:10}
+.nav-inner {width:100%;max-width:480px;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom))}
+.nav-btn {border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:65px}
+.nav-btn span {font-size:20px}
+.nav-btn.active {color:var(--cyan)}
+.page {display:none}
+.page.active {display:block}
+.field {margin:15px 0}
+.field label {display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+.field input {width:100%;padding:15px;border:1px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--text);outline:none}
+.field input:focus {border-color:var(--blue)}
+.primary {width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(90deg,#2868ed,#12a6d0);color:white;font-weight:800;margin-top:10px}
+.secondary {width:100%;padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--text);font-weight:700;margin-top:10px}
+.note {font-size:11px;line-height:1.6;color:var(--muted);margin-top:13px}
+.fixed-name {padding:15px;background:var(--surface2);border-radius:13px;font-size:13px;font-weight:700;line-height:1.5}
+.status {padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:11px;color:var(--muted);margin-top:12px}
+.modal-bg {display:none;position:fixed;inset:0;background:#000a;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show {display:flex}
+.modal {width:100%;max-width:390px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px}
+.modal h3 {margin-top:0}
+.modal p {font-size:13px;line-height:1.6;color:var(--muted)}
+.small {font-size:10px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+  <div class="brand">DIGITAL <span>PAYMENT</span></div>
+  <div class="header-right">
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="Ganti tema">◐</button>
+    <button class="icon-btn" onclick="showPage('profile')" aria-label="Profil">⚙</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="profile">
+    <img id="homeAvatar" class="avatar" alt="Foto profil">
+    <div>
+      <div class="profile-name">Reno Aurora Redian Narendra Wijaya Putra Karina Cendana Sean</div>
+      <div class="profile-label">Pemilik akun DIGITAL PAYMENT</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">TOTAL SALDO</div>
+    <div class="balance" id="balance">Rp35.000.000</div>
+    <div class="card-bottom">
+      <div class="card-number">DIGITAL PAYMENT ACCOUNT</div>
+      <div class="card-type">DP</div>
+    </div>
+  </div>
+
+  <div class="section-title">Ringkasan keuangan</div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-icon">↙️</div>
+      <div class="stat-label">Total pemasukan tercatat</div>
+      <div class="stat-value green" id="income">Rp32.000.000</div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon">↗️</div>
+      <div class="stat-label">Total pengeluaran tercatat</div>
+      <div class="stat-value" id="expense">Rp0</div>
+    </div>
+  </div>
+
+  <div class="section-title">Layanan</div>
+  <div class="actions">
+    <button class="action" onclick="showPage('transfer')"><div class="action-icon">↗️</div><div class="action-label">Transfer</div></button>
+    <button class="action" onclick="showPage('activity')"><div class="action-icon">📋</div><div class="action-label">Aktivitas</div></button>
+    <button class="action" onclick="showPage('profile')"><div class="action-icon">👤</div><div class="action-label">Profil</div></button>
+    <button class="action" onclick="showPage('settings')"><div class="action-icon">⚙️</div><div class="action-label">Pengaturan</div></button>
+  </div>
+
+  <div class="section-title">Aktivitas terbaru</div>
+  <div class="panel" id="recentTransactions"></div>
+</section>
+
+<!-- TRANSFER -->
+<section class="page" id="transfer">
+  <div class="section-title">Transfer dana</div>
+  <div class="panel">
+    <div class="field">
+      <label>Nama bank / penyedia tujuan</label>
+      <input id="bank" placeholder="Masukkan nama bank">
+    </div>
+    <div class="field">
+      <label>Nomor rekening tujuan</label>
+      <input id="account" inputmode="numeric" placeholder="Masukkan nomor rekening">
+    </div>
+    <div class="field">
+      <label>Nama penerima</label>
+      <input id="recipient" placeholder="Nama penerima">
+    </div>
+    <div class="field">
+      <label>Nominal transfer (Rp)</label>
+      <input id="amount" type="number" min="10000" placeholder="Contoh: 100000">
+    </div>
+    <div class="field">
+      <label>PIN transaksi</label>
+      <input id="pin" type="password" inputmode="numeric" placeholder="Masukkan PIN">
+    </div>
+    <button class="primary" onclick="prepareTransfer()">Lanjutkan</button>
+    <div class="note">Permintaan ini hanya dicatat di perangkat. Belum ada dana yang dikirim ke rekening tujuan.</div>
+  </div>
+</section>
+
+<!-- ACTIVITY -->
+<section class="page" id="activity">
+  <div class="section-title">Riwayat aktivitas</div>
+  <div class="panel" id="allTransactions"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+  <div class="section-title">Profil pemilik akun</div>
+  <div class="panel" style="text-align:center">
+    <img id="profileAvatar" class="avatar" style="width:100px;height:100px;margin:5px auto 15px" alt="Foto profil">
+    <div class="profile-name" style="font-size:14px">Reno Aurora Redian Narendra Wijaya Putra Karina Cendana Sean</div>
+    <div class="profile-label">Pemilik akun</div>
+    <input type="file" id="avatarInput" accept="image/*" hidden onchange="changeAvatar(event)">
+    <button class="primary" onclick="document.getElementById('avatarInput').click()">Ganti foto profil</button>
+    <div class="note">Nama pemilik akun bersifat permanen dan tidak dapat diubah. Hanya foto profil yang dapat diganti.</div>
+  </div>
+  <div class="section-title">Informasi akun</div>
+  <div class="panel">
+    <div class="small">NAMA PEMILIK</div>
+    <div class="fixed-name">Reno Aurora Redian Narendra Wijaya Putra Karina Cendana Sean</div>
+    <div class="status">Status identitas: Tetap</div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <div class="section-title">Pengaturan</div>
+  <div class="panel">
+    <div class="transaction">
+      <div class="tx-icon">🌙</div>
+      <div class="tx-info"><div class="tx-title">Tampilan aplikasi</div><div class="tx-sub">Gelap atau terang</div></div>
+      <button class="icon-btn" onclick="toggleTheme()">◐</button>
+    </div>
+    <div class="transaction">
+      <div class="tx-icon">🔐</div>
+      <div class="tx-info"><div class="tx-title">Keamanan</div><div class="tx-sub">Pengaturan keamanan akun</div></div>
+    </div>
+    <div class="transaction">
+      <div class="tx-icon">ℹ️</div>
+      <div class="tx-info"><div class="tx-title">Tentang aplikasi</div><div class="tx-sub">DIGITAL PAYMENT</div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Beranda</button>
+    <button class="nav-btn" data-page="transfer" onclick="showPage('transfer')"><span>↗</span>Transfer</button>
+    <button class="nav-btn" data-page="activity" onclick="showPage('activity')"><span>▤</span>Aktivitas</button>
+    <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><span>◎</span>Profil</button>
+  </div>
+</nav>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>Konfirmasi permintaan</h3>
+    <div id="confirmationDetails"></div>
+    <p>Ini hanya menyimpan catatan permintaan transfer di perangkat. Tidak ada uang yang dikirim atau dipotong dari rekening.</p>
+    <button class="primary" onclick="saveTransfer()">Simpan catatan</button>
+    <button class="secondary" onclick="closeModal()">Batal</button>
+  </div>
+</div>
+
+<script>
+const OWNER_NAME =
+"Reno Aurora Redian Narendra Wijaya Putra Karina Cendana Sean";
+
+const initialTransactions = [{
+  id:"initial-income",
+  type:"income",
+  title:"Dana masuk",
+  name:"Suherman Santoso",
+  amount:32000000,
+  date:"17 Desember 2026",
+  time:"15.30 WIB",
+  status:"Catatan pribadi · Belum diverifikasi"
+}];
+
+let transactions = JSON.parse(localStorage.getItem("dp_transactions") || "null") || initialTransactions;
+let pendingTransfer = null;
+
+function formatRupiah(number) {
+  return "Rp" + Number(number).toLocaleString("id-ID");
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(el => {
+    el.classList.toggle("active", el.dataset.page === page);
+  });
+
+  if(page === "activity") renderTransactions();
+  window.scrollTo(0,0);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem("dp_theme",
+    document.body.classList.contains("light") ? "light" : "dark");
+}
+
+function saveTransactions() {
+  localStorage.setItem("dp_transactions", JSON.stringify(transactions));
+}
+
+function totals() {
+  const income = transactions
+    .filter(t => t.type === "income")
+    .reduce((sum,t) => sum + t.amount,0);
+
+  const expense = transactions
+    .filter(t => t.type === "expense")
+    .reduce((sum,t) => sum + t.amount,0);
+
+  return {income,expense};
+}
+
+function renderTransactions() {
+  const containers = [
+    document.getElementById("recentTransactions"),
+    document.getElementById("allTransactions")
+  ];
+
+  const list = transactions.slice().reverse();
+
+  const html = list.length ? list.map(t => `
+    <div class="transaction">
+      <div class="tx-icon">${t.type === "income" ? "↙️" : "↗️"}</div>
+      <div class="tx-info">
+        <div class="tx-title">${escapeHTML(t.title)}</div>
+        <div class="tx-sub">${escapeHTML(t.name)} · ${escapeHTML(t.date)} ${escapeHTML(t.time)}</div>
+        <div class="tx-status">${escapeHTML(t.status)}</div>
+      </div>
+      <div class="tx-amount ${t.type === "income" ? "green" : ""}">
+        ${t.type === "income" ? "+" : "-"}${formatRupiah(t.amount)}
+      </div>
+    </div>
+  `).join("") : '<div class="note">Belum ada aktivitas.</div>';
+
+  containers.forEach(el => { if(el) el.innerHTML = html; });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function updateDashboard() {
+  const {income,expense} = totals();
+  document.getElementById("income").textContent = formatRupiah(income);
+  document.getElementById("expense").textContent = formatRupiah(expense);
+  document.getElementById("balance").textContent =
+    formatRupiah(35000000 + income - 32000000 - expense);
+  renderTransactions();
+}
+
+function prepareTransfer() {
+  const bank = document.getElementById("bank").value.trim();
+  const account = document.getElementById("account").value.trim();
+  const recipient = document.getElementById("recipient").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+  const pin = document.getElementById("pin").value;
+
+  if(!bank || !account || !recipient || !amount || amount < 10000 || !pin) {
+    alert("Lengkapi seluruh data transfer dengan benar.");
+    return;
+  }
+
+  if(!/^\d+$/.test(account)) {
+    alert("Nomor rekening harus berupa angka.");
+    return;
+  }
+
+  pendingTransfer = {bank,account,recipient,amount};
+
+  document.getElementById("confirmationDetails").innerHTML = `
+    <div class="status">Bank tujuan: ${escapeHTML(bank)}</div>
+    <div class="status">Nomor rekening: ${escapeHTML(account)}</div>
+    <div class="status">Penerima: ${escapeHTML(recipient)}</div>
+    <div class="status">Nominal: ${formatRupiah(amount)}</div>
+  `;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+function saveTransfer() {
+  if(!pendingTransfer) return;
+
+  const now = new Date();
+  transactions.push({
+    id:"request-" + Date.now(),
+    type:"expense",
+    title:"Permintaan transfer",
+    name:pendingTransfer.recipient + " · " + pendingTransfer.bank,
+    amount:pendingTransfer.amount,
+    date:now.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}),
+    time:now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}) + " WIB",
+    status:"Tersimpan lokal · Belum dikirim"
+  });
+
+  saveTransactions();
+  pendingTransfer = null;
+  document.getElementById("pin").value = "";
+  closeModal();
+  updateDashboard();
+  showPage("activity");
+  alert("Catatan permintaan berhasil disimpan di perangkat. Transfer belum dilakukan.");
+}
+
+function changeAvatar(event) {
+  const file = event.target.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")) {
+    alert("Pilih file gambar.");
+    return;
+  }
+
+  if(file.size > 2 * 1024 * 1024) {
+    alert("Ukuran foto maksimal 2 MB.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const imageData = e.target.result;
+    localStorage.setItem("dp_avatar",imageData);
+    applyAvatar(imageData);
+  };
+  reader.readAsDataURL(file);
+}
+
+function applyAvatar(src) {
+  document.getElementById("homeAvatar").src = src;
+  document.getElementById("profileAvatar").src = src;
+}
+
+function initialize() {
+  const savedTheme = localStorage.getItem("dp_theme");
+  if(savedTheme === "light") document.body.classList.add("light");
+
+  const savedAvatar = localStorage.getItem("dp_avatar");
+  if(savedAvatar) {
+    applyAvatar(savedAvatar);
+  } else {
+    const placeholder = "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#243b5c"/><circle cx="50" cy="37" r="19" fill="#9bb5d8"/><path d="M14 100c3-25 18-37 36-37s33 12 36 37" fill="#9bb5d8"/></svg>');
+    applyAvatar(placeholder);
+  }
+
+  updateDashboard();
+}
+
+initialize();
+</script>
+</body>
+</html>
