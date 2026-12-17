@@ -22,7 +22,7 @@ body.light{
 --text:#17243a;--muted:#708097;--border:#dce5ef
 }
 body{background:var(--bg);color:var(--text)}
-.app{max-width:480px;margin:auto;min-height:100vh;padding:20px 17px 100px}
+html{width:100%;min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}body{width:100%;min-width:0;min-height:100vh;min-height:100dvh;margin:0;overflow-x:hidden;overscroll-behavior-x:none}.app{width:100%;max-width:none;margin:0;min-height:100vh;min-height:100dvh;padding:calc(20px + env(safe-area-inset-top)) max(17px, env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) max(17px, env(safe-area-inset-left))}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#168cff,#3548d5);display:grid;place-items:center;font-size:22px}
@@ -66,7 +66,7 @@ select{appearance:auto}
 .profile-name{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .item{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--border);font-size:13px}
 .item:last-child{border:0}
-.nav{position:fixed;bottom:0;left:0;width:100%;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:13px 3px calc(13px + env(safe-area-inset-bottom));z-index:5}
+.nav{position:fixed;bottom:0;left:0;right:0;width:100%;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:13px 3px calc(13px + env(safe-area-inset-bottom));z-index:5}
 .nav button{background:none;border:0;color:var(--muted);font-size:10px}
 .nav button b{display:block;font-size:21px;margin-bottom:5px}
 .nav button.active{color:var(--blue)}
@@ -147,7 +147,7 @@ label{font-size:14px}.profile-name{font-size:14px}.item,.setting-link{font-size:
 <header>
  <div class="brand">
   <div class="logo">▣</div>
-  <div><h2>DIGITAL PAYMENT</h2><small>PERSONAL ACCOUNT · V1.0.10</small></div>
+  <div><h2>DIGITAL PAYMENT</h2><small>PERSONAL ACCOUNT · V1.0.11</small></div>
  </div>
  <div class="avatar" id="headerAvatar">R</div>
 </header>
@@ -408,7 +408,7 @@ label{font-size:14px}.profile-name{font-size:14px}.item,.setting-link{font-size:
  </div>
 </section>
 
-<div class="notice">DIGITAL PAYMENT · PERSONAL ACCOUNT · V1.0.10</div>
+<div class="notice">DIGITAL PAYMENT · PERSONAL ACCOUNT · V1.0.11</div>
 </div>
 
 <nav class="nav">

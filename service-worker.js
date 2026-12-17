@@ -1,4 +1,4 @@
-const CACHE_NAME = "digital-payment-v10";
+const CACHE_NAME = "digital-payment-v11";
 const APP_FILES = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
