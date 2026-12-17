@@ -119,8 +119,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
  <h3 class="heading" id="formTitle">Transaksi</h3>
  <div class="panel">
   <p id="formDescription"></p>
-  <div id="transferFields">
-   <label>Nomor rekening tujuan</label>
+  <div id="accountFields">
+   <label id="accountLabel">Nomor rekening</label>
    <input id="accountNumber" inputmode="numeric" placeholder="Masukkan nomor rekening">
   </div>
   <label id="nameLabel">Nama / Keterangan</label>
@@ -129,7 +129,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
   <input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0">
   <div id="passwordField">
    <label>Kata sandi transaksi</label>
-   <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi">
+   <input id="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan kata sandi">
   </div>
   <button class="primary" onclick="confirmTransaction()">Lanjutkan</button>
   <button class="secondary" onclick="navigate('home')">Kembali</button>
@@ -220,6 +220,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 <script>
 const KEY='dp_wallet_v3';
 const DEFAULT_NAME='Reno Aurora Redian Narendra Wijaya Putra Karina Cendana Sean';
+const TRANSACTION_PASSWORD='2752009';
 
 const initial={
  balance:35000000,
@@ -331,19 +332,29 @@ function navigate(page,button){
 function openForm(type){
  currentType=type;
  const labels={
- topup:['Top Up','Catat pemasukan.'],
- transfer:['Transfer','Masukkan nomor rekening dan nominal tujuan.'],
- withdraw:['Tarik Tunai','Catat penarikan uang.'],
- payment:['Pembayaran','Catat pembayaran.']
+ topup:['Top Up','Masukkan identitas pengirim dan rekening asal dana.'],
+ transfer:['Transfer','Masukkan nama penerima dan rekening tujuan.'],
+ withdraw:['Tarik Tunai','Masukkan keterangan dan nomor rekening terkait.'],
+ payment:['Pembayaran','Masukkan nama merchant atau tujuan pembayaran dan nomor rekening/ID.']
+ };
+ const accountLabels={
+ topup:'Nomor rekening pengirim',
+ transfer:'Nomor rekening tujuan',
+ withdraw:'Nomor rekening terkait',
+ payment:'Nomor rekening / ID pembayaran'
+ };
+ const nameLabels={
+ topup:'Nama pengirim',
+ transfer:'Nama penerima',
+ withdraw:'Nama / Keterangan penarikan',
+ payment:'Nama merchant / Tujuan pembayaran'
  };
  document.getElementById('formTitle').textContent=labels[type][0];
  document.getElementById('formDescription').textContent=labels[type][1];
- document.getElementById('transferFields').style.display=
- type==='transfer'?'block':'none';
- document.getElementById('passwordField').style.display=
- type==='transfer'?'block':'none';
- document.getElementById('nameLabel').textContent=
- type==='transfer'?'Nama penerima':'Nama / Keterangan';
+ document.getElementById('accountLabel').textContent=accountLabels[type];
+ document.getElementById('accountNumber').placeholder=accountLabels[type];
+ document.getElementById('nameLabel').textContent=nameLabels[type];
+ document.getElementById('passwordField').style.display='block';
  ['accountNumber','recipient','amount','password'].forEach(id=>{
   document.getElementById(id).value='';
  });
@@ -354,25 +365,23 @@ function confirmTransaction(){
  const recipient=document.getElementById('recipient').value.trim();
  const amount=Number(document.getElementById('amount').value);
  const account=document.getElementById('accountNumber').value.trim();
+ const password=document.getElementById('password').value;
 
- if(!recipient||!Number.isFinite(amount)||amount<=0||!Number.isInteger(amount)){
-  alert('Lengkapi informasi transaksi dengan nominal yang benar.');
+ if(!recipient||!account||!Number.isFinite(amount)||amount<=0||!Number.isInteger(amount)){
+  alert('Lengkapi nama, nomor rekening/ID, dan nominal transaksi.');
   return;
  }
 
- if(currentType==='transfer'){
-  if(!/^[0-9]{6,20}$/.test(account)){
-   alert('Masukkan nomor rekening yang valid.');
-   return;
-  }
-  if(!document.getElementById('password').value){
-   alert('Masukkan kata sandi transaksi.');
-   return;
-  }
-  if(amount>data.balance){
-   alert('Saldo tidak mencukupi.');
-   return;
-  }
+ if(!/^[0-9]{6,24}$/.test(account)){
+  alert('Nomor rekening/ID harus terdiri dari 6 sampai 24 angka.');
+  return;
+ }
+
+ if(password!==TRANSACTION_PASSWORD){
+  alert('Kata sandi transaksi salah. Transaksi tidak dapat dicatat.');
+  document.getElementById('password').value='';
+  document.getElementById('password').focus();
+  return;
  }
 
  if(currentType!=='topup'&&amount>data.balance){
@@ -382,12 +391,18 @@ function confirmTransaction(){
 
  pendingTransaction={recipient,amount,account,type:currentType};
 
+ const typeLabels={
+  topup:'Dana masuk',
+  transfer:'Transfer',
+  withdraw:'Tarik tunai',
+  payment:'Pembayaran'
+ };
  document.getElementById('confirmationText').textContent=
- 'Jenis: '+currentType+
- '\nPenerima: '+recipient+
- '\nNomor rekening: '+(account||'-')+
- '\nNominal: '+money(amount)+
- '\n\nKonfirmasi untuk menyimpan transaksi ke riwayat akun.';
+ 'Jenis: '+typeLabels[currentType]+
+ '\\nNama: '+recipient+
+ '\\nNomor rekening / ID: '+account+
+ '\\nNominal: '+money(amount)+
+ '\\n\\nMasukkan kata sandi yang benar untuk mencatat transaksi.';
 
  document.getElementById('confirmModal').classList.add('show');
 }
@@ -425,10 +440,10 @@ function finishTransaction(){
  })+' WIB';
 
  const labels={
- topup:'Pemasukan',
- transfer:'Transfer',
- withdraw:'Tarik Tunai',
- payment:'Pembayaran'
+ topup:'Dana Masuk dari '+t.recipient,
+ transfer:'Transfer ke '+t.recipient,
+ withdraw:'Tarik Tunai · '+t.recipient,
+ payment:'Pembayaran ke '+t.recipient
  };
 
  data.transactions.unshift({
@@ -439,7 +454,7 @@ function finishTransaction(){
   amount:t.amount,
   type:incoming?'in':'out',
   date,time,
-  status:'Tersimpan di perangkat'
+  status:'Tercatat'
  });
 
  save();
